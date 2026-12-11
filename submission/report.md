@@ -28,9 +28,18 @@ kết luận inferred_scale / inferred_order và vì sao.
 
 ## 3. Token-Budget Sweep
 
-TODO: bảng token_sweep.csv; nhận xét max_pixels → visual_tokens / latency / memory.
-**Sweet spot** = max_pixels thấp nhất mà box hư hại còn sống (IoU ≥ 0.5). Đây là cấu hình nhóm khuyến nghị.
-Main và stress không gửi max_pixels, nên các prediction đó chạy ở mặc định của notebook (401408).
+Chạy Qwen3-VL-4B trên cùng ảnh `sweep_damage` (4000 × 2667 pixel) và cùng prompt ở bốn mức `max_pixels`. Gold box chuẩn hóa là `[468, 223, 663, 609]`. Nguồn số liệu là [token_sweep.csv](token_sweep.csv) và [raw_traces.jsonl](raw_traces.jsonl).
+
+| max_pixels | Visual tokens | Độ trễ server (ms) | Bộ nhớ đỉnh (MB) | Box dự đoán (0–1000) | IoU | IoU ≥ 0.5 | Trace ID |
+|---:|---:|---:|---:|---|---:|:---:|---|
+| 100352 | 96 | 3790.2 | 2885.7 | `[309, 214, 663, 614]` | 0.5316 | Có | `efd01a8fb53e4c74` |
+| 200704 | 187 | 4610.7 | 2910.8 | `[539, 238, 657, 324]` | 0.1348 | Không | `e34adff8537241c7` |
+| 401408 | 384 | 4051.5 | 2965.4 | `[312, 223, 665, 613]` | 0.5467 | Có | `c6cc368392424916` |
+| 802816 | 748 | 4964.7 | 3083.9 | `[314, 220, 665, 614]` | 0.5443 | Có | `3f358d6c3f7f4a0a` |
+
+Khi tăng ngân sách, số token tăng từ 96 lên 748 và bộ nhớ đỉnh tăng từ 2885.7 lên 3083.9 MB. Độ trễ dao động từ 3790.2 đến 4964.7 ms, với mức 401408 nhanh hơn mức 200704 trong lần đo này. IoU cũng dao động. Ở mức 200704, box dự đoán chỉ phủ một phần nhỏ của gold box và rơi xuống IoU 0.1348.
+
+**Sweet spot là `100352`**, mức thấp nhất đã thử còn đạt IoU ≥ 0.5. So với mức mặc định `401408`, mức này giảm 75% visual tokens (384 xuống 96) và đạt IoU 0.5316 so với 0.5467. Khuyến nghị này dựa trên một ảnh và một lần đo mỗi mức. Main và stress chạy theo mặc định `401408` của notebook.
 
 ## 4. Region IoU & Decision Accuracy
 
