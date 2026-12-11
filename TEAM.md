@@ -42,9 +42,14 @@ INDIVIDUAL — mỗi thành viên tự khai đóng góp và điều đã học.
 ## NguyenVuKhanh-2A202603427
 
 - Vai trò: Core Pipeline Lead
-- Phần đã làm (file / commit): Viết `enforce_consistency` trong `pipeline.py` (`f73e32e`) và hàm vẽ khung gold, khung dự đoán trong `overlay.py` (`d9dd684`). Chạy main trên 3 ảnh, lưu prediction cùng trace (`0b3018b`), xuất 3 overlay và phân tích hoá đơn viết tay ở mục 7 (`0870dd1`, `da4ffd9`).
-- Điều đã hiểu được: IoU đo độ chồng lấp giữa hai khung. Trên `inv_01`, khung dự đoán đạt IoU 0,530 nhưng model đọc 5,94 USD thành 2,94 USD và từ chối yêu cầu hoàn tiền. Vì vậy cần đánh giá cả vị trí bằng chứng lẫn quyết định.
-- Khó khăn và cách xử lý: Để xác định vì sao model trả `REJECT`, đối chiếu khung đỏ trên overlay với vùng tổng tiền rồi kiểm tra lời giải thích trong trace `5cc1ca1af9b540ec`. Trace cho thấy model đọc sai chữ số hàng đơn vị. Bảng sweep chỉ đo độ chính xác của khung trên ảnh kiện hàng, nên nguyên nhân liên quan đến độ phân giải của hoá đơn vẫn chưa được xác nhận.
+- **Phần đã làm**
+  - Ở Bước 5, viết `enforce_consistency` để chuẩn hoá quyết định và lý do từ chối. Khi model trả `ABSTAIN`, hàm bỏ khung dự đoán. Khi model trả `APPROVE` hoặc `REJECT` nhưng khung bằng chứng không hợp lệ, hàm chuyển kết quả thành `ABSTAIN` với lý do `MISSING_EVIDENCE` và ghi nguyên nhân vào `consistency_fix` (`f73e32e`).
+  - Ở Bước 6, viết hàm đổi toạ độ từ thang 0–1000 sang pixel theo chiều rộng và chiều cao của từng ảnh. Overlay vẽ khung gold màu xanh lá và khung dự đoán màu đỏ để có thể so sánh ngay trên ảnh gốc (`d9dd684`).
+  - Chạy main trên ba ảnh `dmg_01`, `inv_01` và `pod_01`. Lưu ba kết quả trong `predictions_main.jsonl`, kiểm tra từng `trace_id` với phản hồi tương ứng trong `raw_traces.jsonl` (`0b3018b`), rồi xuất ba overlay và viết mục 7 của báo cáo (`0870dd1`, `da4ffd9`).
+- **Điều đã hiểu được.** Cả ba khung dự đoán đều đạt IoU ≥ 0,5, nhưng chỉ hai ảnh có quyết định đúng. Với hoá đơn `inv_01`, IoU đạt 0,530 vì khung đỏ bao được một phần dòng tổng tiền. Muốn biết vì sao yêu cầu hoàn tiền bị từ chối, cần đối chiếu cả số tiền model đọc được với số tiền trong yêu cầu.
+- **Khó khăn và cách xử lý**
+  - Một khung sát ngưỡng diện tích có thể hợp lệ trước khi làm tròn nhưng vượt ra ngoài khoảng cho phép sau khi đổi sang số nguyên. Trong `pipeline.py`, gọi `box_errors` cả trước và sau khi làm tròn để kiểm tra đúng bộ toạ độ sẽ ghi vào prediction.
+  - Trên overlay của `inv_01`, khung đỏ lệch lên khoảng 16 pixel ở mép trên. Đọc lại trace `5cc1ca1af9b540ec` cho thấy model diễn giải tổng tiền là 2,94 USD rồi trả `REJECT` vì yêu cầu ghi 5,94 USD. Bảng sweep đo trên ảnh kiện hàng, nên ở mục 7 chỉ dùng kết quả đó làm tham chiếu. Riêng với hoá đơn này, chưa có phép đo nào cho thấy tăng độ phân giải sẽ sửa được lỗi đọc chữ số.
 
 ## DuongQuangBao-2A202603362
 
