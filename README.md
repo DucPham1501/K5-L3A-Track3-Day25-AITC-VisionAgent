@@ -383,7 +383,7 @@ Xem [BONUS.md](BONUS.md). `python src/run_bonus.py all --human-labels bonus/labe
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
+python -X utf8 -m pip install -r requirements.txt
 $env:VLM_BASE_URL="https://<your-subdomain>.ngrok-free.app/v1"
 $env:VLM_API_KEY="<group-api-key>"
 python src/run_lab.py ping
