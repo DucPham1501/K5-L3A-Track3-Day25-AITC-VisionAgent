@@ -70,6 +70,8 @@ Trong trace `5cc1ca1af9b540ec`, model đọc tổng tiền là **2,94 USD** và 
 
 ![Hoá đơn inv_01 với khung gold màu xanh lá và khung dự đoán màu đỏ ở dòng tổng tiền](overlays/inv_01.png)
 
+Trên ảnh `sweep_damage`, khi tăng `max_pixels` từ mức mặc định của main (`401408`) lên `802816`, IoU của vùng hư hại giảm nhẹ từ 0,5467 xuống 0,5443. Phép đo này đánh giá vị trí khung trên ảnh kiện hàng. Với hoá đơn `inv_01`, nhóm chỉ có kết quả đọc chữ viết tay ở mức mặc định, nên chưa thể xác định liệu tăng độ phân giải có giúp model đọc đúng 5,94 USD hay không. [Bảng token sweep](token_sweep.csv)
+
 ## 8. Kết luận & hạn chế
 
 TODO
