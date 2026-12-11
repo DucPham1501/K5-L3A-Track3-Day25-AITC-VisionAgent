@@ -57,7 +57,9 @@ Không suy false abstain trên ảnh sạch từ tập chỉ gồm ảnh lỗi/i
 
 Ảnh `inv_01` thuộc split `main` và có `has_handwriting=true`. Khách yêu cầu hoàn 5,94 USD. Theo nhãn gold, bằng chứng là tổng tiền viết tay ở cuối cột thành tiền, phía dưới bên phải hoá đơn. Gold box là `[676, 776, 983, 835]` trên thang 0–1000 và quyết định gold là `APPROVE`.
 
-TODO sau lần chạy main: ghi `trace_id` của `inv_01`, đối chiếu số tiền model đọc được trong `raw_response` với yêu cầu hoàn tiền và ghi quyết định thực tế. Đính kèm `overlays/inv_01.png`, mô tả vị trí box dự đoán so với dòng tổng tiền và giải thích kết quả dựa trên ảnh và trace.
+Trong trace `5cc1ca1af9b540ec`, model đọc tổng tiền là **2,94 USD** và trả về `REJECT` vì số tiền đó khác yêu cầu 5,94 USD. Hai cách đọc trùng phần lẻ 94 xu nhưng khác chữ số hàng đơn vị. Trên overlay, khung đỏ `[689, 760, 959, 820]` hẹp hơn khung xanh và lệch lên khoảng 16 pixel ở mép trên. Khung đỏ vẫn giao với dòng tổng tiền, đạt IoU **0,530** và vượt ngưỡng 0,5. Như vậy ca này đạt tiêu chí định vị nhưng sai quyết định. Trace cho thấy lỗi đọc chữ số viết tay. Riêng lần chạy này chưa đủ để kết luận độ lệch khung có gây ra lỗi đọc hay không.
+
+![Hoá đơn inv_01 với khung gold màu xanh lá và khung dự đoán màu đỏ ở dòng tổng tiền](overlays/inv_01.png)
 
 ## 8. Kết luận & hạn chế
 
