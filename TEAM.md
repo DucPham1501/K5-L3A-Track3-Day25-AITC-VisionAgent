@@ -13,7 +13,7 @@
 |---|---|---|---|---|
 | 1 | TODO | TODO | Infra & Sweep Lead | TODO |
 | 2 | TODO | TODO | Data & Probe Lead | TODO |
-| 3 | Nguyễn Vũ Khanh | 2A202603427 | Core Pipeline Lead | Kiểm tra tính nhất quán của prediction, vẽ overlay và chuẩn bị ca hoá đơn viết tay. |
+| 3 | TODO | TODO | Core Pipeline Lead | TODO |
 | 4 | TODO | TODO | Stress Test & QA Lead | TODO |
 
 Nhóm 3 người: xoá dòng 4 ở đây, trong `submission/group_info.json` và trong mục 0 của `submission/report.md`. Chia phần Stress Test & QA cho 3 người và ghi rõ trong cột đóng góp.
@@ -30,12 +30,5 @@ Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành
 
 - Vai trò:
 - Phần đã làm (file / commit):
-- Điều đã hiểu được:
-- Khó khăn và cách xử lý:
-
-## NguyenVuKhanh-2A202603427
-
-- Vai trò: Core Pipeline Lead.
-- Phần đã làm: hoàn thiện `enforce_consistency` trong `src/lab25/pipeline.py` và hai hàm vẽ overlay trong `src/lab25/overlay.py`. Đối chiếu nhãn gold của `inv_01` cho mục 7 của báo cáo.
 - Điều đã hiểu được:
 - Khó khăn và cách xử lý:
