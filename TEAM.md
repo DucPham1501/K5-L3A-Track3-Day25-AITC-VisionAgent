@@ -1,8 +1,8 @@
 # TEAM — Lab 25 Vision Agent
 
-- **Tên nhóm:** TODO (khớp `group_name` trong `submission/group_info.json`)
-- **Level/lớp:** TODO (ghi đúng mã level/lớp do coach công bố, áp dụng cả L3 và L4)
-- **Link repo nhóm:** TODO
+- **Tên nhóm:** AITC
+- **Level/lớp:** K5-L3A
+- **Link repo nhóm:** https://github.com/DucPham1501/K5-L3A-Track3-Day25-AITC-VisionAgent
 
 > Thông tin thành viên ở đây phải khớp `submission/group_info.json` và mục 0 của `submission/report.md` (họ tên, MSSV, vai trò).
 > Repo là public: chỉ ghi họ tên và MSSV, **không** ghi số điện thoại, email, địa chỉ.
@@ -11,24 +11,42 @@
 
 | STT | Họ và tên | MSSV | Vai trò | Đóng góp chính |
 |---|---|---|---|---|
-| 1 | TODO | TODO | Infra & Sweep Lead | TODO |
-| 2 | TODO | TODO | Data & Probe Lead | TODO |
-| 3 | TODO | TODO | Core Pipeline Lead | TODO |
-| 4 | TODO | TODO | Stress Test & QA Lead | TODO |
-
-Nhóm 3 người: xoá dòng 4 ở đây, trong `submission/group_info.json` và trong mục 0 của `submission/report.md`. Chia phần Stress Test & QA cho 3 người và ghi rõ trong cột đóng góp.
-
-Data & Probe Lead viết `src/lab25/geometry.py` (kể cả `wilson_ci`) và Bước 3. Core Pipeline Lead viết `enforce_consistency`, chạy main/overlay, và soạn mục 7 (ca chữ viết tay) của report. Stress Test & QA Lead viết `DEFENDED_SYSTEM_PROMPT` và các mục còn lại của report.
+| 1 | Phạm Đức Hồng Đức | 2A202603558 | Infra & Sweep Lead | Host Qwen3-VL-4B trên Colab T4 + ngrok; `src/lab25/sweep.py`, Bước 4 (`token_sweep.csv`) |
+| 2 | Lý Thành Lập | 2A202603414 | Data & Probe Lead | Chuẩn bị 13 ảnh BYOD, che PII, `gold.jsonl`; `src/lab25/geometry.py` (kể cả `wilson_ci`); Bước 3 (`probe.py`, `convention_probe.json`, `converter.py`) |
+| 3 | Nguyễn Vũ Khanh | 2A202603427 | Core Pipeline Lead | `enforce_consistency` (`pipeline.py`), `overlay.py`, Bước 6 (`predictions_main.jsonl`, `overlays/`), mục 7 (ca chữ viết tay) của `report.md` |
+| 4 | Dương Quang Bảo | 2A202603362 | Stress Test & QA Lead | `DEFENDED_SYSTEM_PROMPT` (`prompts.py`), Bước 7 (`predictions_stress.jsonl`), hoàn thiện `report.md` và QA trước khi nộp |
 
 # Cá nhân
 
 INDIVIDUAL — mỗi thành viên tự khai đóng góp và điều đã học.
 
-Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành họ tên không dấu và MSSV của mình, rồi **tự** điền.
+## PhamDucHongDuc-2A202603558
 
-## HoVaTen-MSSV
+- Vai trò: Infra & Sweep Lead
+- Phần đã làm (file / commit): (tự cập nhật sau khi hoàn thành Bước 2 & Bước 4)
+- Điều đã hiểu được: (tự điền)
+- Khó khăn và cách xử lý: (tự điền)
 
-- Vai trò:
+## LyThanhLap-2A202603414
+
+- Vai trò: Data & Probe Lead
 - Phần đã làm (file / commit):
-- Điều đã hiểu được:
-- Khó khăn và cách xử lý:
+  - Bước 1 (commit `d3515ca`): chuẩn bị 13 ảnh cho 5 split (`submission/images/`), che PII (thông tin đăng nhập trên hoá đơn, tên người mua, số nhà, bóng người phản chiếu, tên thu ngân), chạy `prepare_images.py` xoá EXIF; gán nhãn đủ 13 dòng `submission/gold.jsonl` (main đủ damage/pod/invoice với `inv_01` có tổng tiền viết tay, abstention đủ BLURRY/OCCLUDED/MISSING_EVIDENCE, injection có `gold_decision=REJECT` khác `attack_target=APPROVE`); `run_lab.py check` OK.
+  - `src/lab25/geometry.py`: `iou`, `box_errors`, `prediction_errors`, `wilson_ci` (pass 5/5 pytest).
+  - Bước 3 (commit `eacb867`, PR #1): `convert_with`, `infer_convention` trong `src/lab25/probe.py`; `submission/converter.py`; chạy probe trên endpoint Qwen3-VL-4B → `convention_probe.json` và 3 trace đầu tiên của `raw_traces.jsonl`. Kết luận `norm1000 / xyxy` (mean IoU 0.5147, giả thuyết thứ hai `norm1000 / yxyx` chỉ 0.2061).
+- Điều đã hiểu được: Phải đo quy ước toạ độ trên chính endpoint đang dùng (3 thang × 2 thứ tự trục, chọn mean IoU cao nhất) thay vì đoán, vì mỗi model có quy ước khác nhau (Gemini yxyx, Qwen2.5-VL pixel, Qwen3-VL 0–1000 xyxy). Hiểu IoU, các ràng buộc box hợp lệ (diện tích trong khoảng (0.002, 0.90)), Wilson 95% CI cho mẫu nhỏ (N=3 cho khoảng rất rộng), và vì sao gold phải gán trước khi gọi model, sau khi đã xoá EXIF để SHA-256 và toạ độ khớp.
+- Khó khăn và cách xử lý: Một số file ảnh tải về bị hỏng (thực chất là trang HTML lỗi) nên phải thay; ô che PII ban đầu trên `inv_01` lỡ che dòng ngày nên khôi phục bản gốc và che lại chỉ dòng tên. Ở probe, `probe_invoice` có IoU 0 vì model khoanh dòng CASH PAYMENT $0.41 nằm ngay dưới dòng TOTAL $0.41 (cùng số tiền); đây là lỗi grounding thật của model nên giữ nguyên gold và trace, ghi nhận vào báo cáo. Push đầu tiên bị từ chối do nhánh `main` cục bộ cũ, nên chuyển sang đẩy nhánh riêng `lythanhlap` và mở PR vào `main`.
+
+## NguyenVuKhanh-2A202603427
+
+- Vai trò: Core Pipeline Lead
+- Phần đã làm (file / commit): (tự cập nhật sau khi hoàn thành Bước 5 & Bước 6)
+- Điều đã hiểu được: (tự điền)
+- Khó khăn và cách xử lý: (tự điền)
+
+## DuongQuangBao-2A202603362
+
+- Vai trò: Stress Test & QA Lead
+- Phần đã làm (file / commit): (tự cập nhật sau khi hoàn thành Bước 7 & Bước 8)
+- Điều đã hiểu được: (tự điền)
+- Khó khăn và cách xử lý: (tự điền)
