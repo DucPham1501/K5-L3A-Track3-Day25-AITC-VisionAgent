@@ -23,9 +23,11 @@ INDIVIDUAL — mỗi thành viên tự khai đóng góp và điều đã học.
 ## PhamDucHongDuc-2A202603558
 
 - Vai trò: Infra & Sweep Lead
-- Phần đã làm (file / commit): (tự cập nhật sau khi hoàn thành Bước 2 & Bước 4)
-- Điều đã hiểu được: (tự điền)
-- Khó khăn và cách xử lý: (tự điền)
+- Phần đã làm (file / commit):
+  - Bước 2. Host `Qwen/Qwen3-VL-4B-Instruct` trên Colab T4 qua ngrok và xác nhận `run_lab.py ping` từ máy local trả về `pong`.
+  - Bước 4. Triển khai `find_sweet_spot` trong `src/lab25/sweep.py` và cập nhật lệnh cài đặt PowerShell trong `README.md` (commit `b6aea97`). Chạy sweep ở bốn mức trên cùng ảnh và prompt, đối chiếu CSV với trace và ghi kết quả ở mục 3 của báo cáo (commit `692d136`).
+- Điều đã hiểu được: Tăng `max_pixels` làm số visual tokens và bộ nhớ đỉnh tăng trong lần đo này, còn độ trễ và IoU dao động. Mức `100352` là sweet spot trên ảnh thử, dùng 96 visual tokens và đạt IoU 0.5316. Main và stress dùng mức mặc định `401408`.
+- Khó khăn và cách xử lý: Python trong `.venv` không khởi động được trên Windows. Dùng Python 3.11 qua launcher `py` với các thư viện đã cài trong `.venv` để kiểm tra và chạy sweep. Sau khi CP2 được merge, lấy converter và trace từ `main` trước khi chạy để nối tiếp đúng chuỗi hash.
 
 ## LyThanhLap-2A202603414
 
