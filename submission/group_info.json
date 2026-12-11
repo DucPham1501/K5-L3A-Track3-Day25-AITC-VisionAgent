@@ -1,9 +1,25 @@
 {
-  "group_name": "TODO",
+  "group_name": "AITC",
   "members": [
-    {"name": "TODO", "student_id": "TODO", "role": "Infra & Sweep Lead"},
-    {"name": "TODO", "student_id": "TODO", "role": "Data & Probe Lead"},
-    {"name": "TODO", "student_id": "TODO", "role": "Core Pipeline Lead"},
-    {"name": "TODO", "student_id": "TODO", "role": "Stress Test & QA Lead"}
+    {
+      "name": "Phạm Đức Hồng Đức",
+      "student_id": "2A202603558",
+      "role": "Infra & Sweep Lead"
+    },
+    {
+      "name": "Lý Thành Lập",
+      "student_id": "2A202603414",
+      "role": "Data & Probe Lead"
+    },
+    {
+      "name": "Nguyễn Vũ Khanh",
+      "student_id": "2A202603427",
+      "role": "Core Pipeline Lead"
+    },
+    {
+      "name": "Dương Quang Bảo",
+      "student_id": "2A202603362",
+      "role": "Stress Test & QA Lead"
+    }
   ]
 }
