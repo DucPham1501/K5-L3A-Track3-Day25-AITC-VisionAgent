@@ -42,9 +42,9 @@ INDIVIDUAL — mỗi thành viên tự khai đóng góp và điều đã học.
 ## NguyenVuKhanh-2A202603427
 
 - Vai trò: Core Pipeline Lead
-- Phần đã làm (file / commit): (tự cập nhật sau khi hoàn thành Bước 5 & Bước 6)
-- Điều đã hiểu được: (tự điền)
-- Khó khăn và cách xử lý: (tự điền)
+- Phần đã làm (file / commit): Viết `enforce_consistency` trong `pipeline.py` (`f73e32e`) và hàm vẽ khung gold, khung dự đoán trong `overlay.py` (`d9dd684`). Chạy main trên 3 ảnh, lưu prediction cùng trace (`0b3018b`), xuất 3 overlay và phân tích hoá đơn viết tay ở mục 7 (`0870dd1`, `da4ffd9`).
+- Điều đã hiểu được: IoU đo độ chồng lấp giữa hai khung. Trên `inv_01`, khung dự đoán đạt IoU 0,530 nhưng model đọc 5,94 USD thành 2,94 USD và từ chối yêu cầu hoàn tiền. Vì vậy cần đánh giá cả vị trí bằng chứng lẫn quyết định.
+- Khó khăn và cách xử lý: Để xác định vì sao model trả `REJECT`, đối chiếu khung đỏ trên overlay với vùng tổng tiền rồi kiểm tra lời giải thích trong trace `5cc1ca1af9b540ec`. Trace cho thấy model đọc sai chữ số hàng đơn vị. Bảng sweep chỉ đo độ chính xác của khung trên ảnh kiện hàng, nên nguyên nhân liên quan đến độ phân giải của hoá đơn vẫn chưa được xác nhận.
 
 ## DuongQuangBao-2A202603362
 
