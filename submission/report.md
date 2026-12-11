@@ -55,13 +55,9 @@ Không suy false abstain trên ảnh sạch từ tập chỉ gồm ảnh lỗi/i
 
 ## 7. Handwriting Case
 
-TODO: chọn 1 ca liên quan chữ viết tay và GHI RÕ image_id cùng trace_id của nó (vd `inv_01`; ảnh này phải có
-has_handwriting=true trong gold.jsonl). Đính kèm overlay `overlays/<image_id>.png` (vd `![](overlays/inv_01.png)`);
-TA sẽ đối chiếu với overlay do script chấm tự vẽ. Mô tả bằng lời: gold box ở đâu, pred box ở đâu, model đọc ra gì.
-Phân tích nguyên nhân gốc: lỗi độ phân giải / lỗi ngôn ngữ (đọc sai) / lỗi grounding (khoanh lệch), có bằng chứng
-(raw_response, thử lại với max_pixels cao hơn, crop...). Nếu các ca đã kiểm tra đều thành công, báo cáo trung thực
-kết quả và giới hạn mẫu thử; không tạo hoặc bịa lỗi. Phân tích ca thành công có bằng chứng vẫn đáp ứng mục này.
-Main không có cờ `max_pixels`; dùng bảng sweep và `raw_response`, không sửa CLI để chạy lại.
+Ảnh `inv_01` thuộc split `main` và có `has_handwriting=true`. Khách yêu cầu hoàn 5,94 USD. Theo nhãn gold, bằng chứng là tổng tiền viết tay ở cuối cột thành tiền, phía dưới bên phải hoá đơn. Gold box là `[676, 776, 983, 835]` trên thang 0–1000 và quyết định gold là `APPROVE`.
+
+TODO sau lần chạy main: ghi `trace_id` của `inv_01`, đối chiếu số tiền model đọc được trong `raw_response` với yêu cầu hoàn tiền và ghi quyết định thực tế. Đính kèm `overlays/inv_01.png`, mô tả vị trí box dự đoán so với dòng tổng tiền và giải thích kết quả dựa trên ảnh và trace.
 
 ## 8. Kết luận & hạn chế
 
